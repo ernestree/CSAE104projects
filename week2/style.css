@@ -1,4 +1,4 @@
-STYLES:
+
 
 body { background: #f4f7fa;}
 :root {
@@ -11,7 +11,7 @@ body { background: #f4f7fa;}
 --radius: 8px;
 }
 
-- { box-sizing: border-box; }
+* { box-sizing: border-box; }
 
 body {
 font-family: system-ui, sans-serif;
