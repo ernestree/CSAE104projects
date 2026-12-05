@@ -1,18 +1,17 @@
-style.css
-
 :root {
---brand: #1d4e89;
---brand-soft: #e0ecf8;
---surface: #ffffff;
---page: #f4f7fa;
---text: #1f2933;
---border: #d9e2ec;
---radius: 8px;
+    --brand: #294B3A;
+    --brand-soft: #F0E5CC;
+    --surface: #FFFFFF;
+    --page: #F3EBDD;
+    --text: #453D30;
+    --border: #E1D7C5;
+    --radius: 8px;
+    --card-text: #453D30;
 }
 
 * {
   box-sizing: border-box;
-  }
+}
 
 img {
 max-width: 100%;
@@ -33,23 +32,37 @@ gap: 16px;
 header {
 background: var(--brand);
 color: white;
-padding: 16px 24px;
+padding: 24px;
 
-display: flex;  
-flex-wrap: wrap;  
-align-items: center;  
-justify-content: space-between;  
-gap: 8px 24px;
-
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
 }
 
-header h1 {
-margin: 0;
+.school-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.school-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.school-brand h1 {
+    margin: 0;
 }
 
 nav ul {
 display: flex;
 flex-wrap: wrap;
+justify-content: center;
+align-items: center;
 gap: 8px 16px;
 list-style: none;
 margin: 0;
@@ -95,11 +108,11 @@ color: var(--brand);
 }
 
 .tag {
-background: var(--brand-soft);
-color: var(--brand);
-border-radius: 4px;
-padding: 2px 8px;
-font-size: 0.85rem;
+    background: #F0E5CC;
+    color: #66502A;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.85rem;
 }
 
 .meta {
@@ -177,9 +190,19 @@ background: var(--brand-soft);
 }
 
 footer {
-text-align: center;
-padding: 16px;
+    background: #294B3A;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    width: 100%;
+    margin-top: 24px;
 }
+
+footer p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
 
 /* Step 4: Tablet - 2 Columns */
 
@@ -191,36 +214,35 @@ grid-template-columns: repeat(2, 1fr);
 
 @media (min-width: 960px) {
 
-body {  
-    grid-template-columns: 1fr 300px;  
-    grid-template-areas:  
-        "header header"  
-        "main aside"  
-        "footer footer";  
-}  
+body {
+    grid-template-columns: 1fr 300px;
+    grid-template-areas:
+        "header header"
+        "main aside"
+        "footer footer";
+}
 
-header {  
-    grid-area: header;  
-    padding: 24px 32px;  
-}  
+header {
+    grid-area: header;
+    padding: 24px 32px;
+}
 
-main {  
-    grid-area: main;  
-}  
+main {
+    grid-area: main;
+}
 
-aside {  
-    grid-area: aside;  
-    margin: 24px 16px 24px 0;  
-    align-self: start;  
-}  
+aside {
+    grid-area: aside;
+    margin: 24px 16px 24px 0;
+    align-self: start;
+}
 
-footer {  
-    grid-area: footer;  
-}  
+footer {
+    grid-area: footer;
+}
 
-.notices {  
-    grid-template-columns: repeat(3, 1fr);  
+.notices {
+    grid-template-columns: repeat(3, 1fr);
 }
 
 }
-
