@@ -1,0 +1,311 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Notices Board</title>
+
+    <link rel="stylesheet" href="auth.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.splash {
+            min-height: 100vh;
+            margin: 0;
+            padding: 25px;
+            background: #F3EBDD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* DECORATIVE BACKGROUND */
+
+        .decoration {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(41, 75, 58, 0.06);
+            pointer-events: none;
+        }
+
+        .decoration.one {
+            width: 300px;
+            height: 300px;
+            top: -130px;
+            right: -100px;
+        }
+
+        .decoration.two {
+            width: 250px;
+            height: 250px;
+            bottom: -120px;
+            left: -100px;
+        }
+
+        /* MAIN CARD */
+
+        .loading-content {
+            width: min(430px, 100%);
+            padding: 42px 30px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid #E1D7C5;
+            border-radius: 22px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 15px 40px rgba(41, 75, 58, 0.08);
+            animation: appear 0.8s ease forwards;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* LOGO */
+
+        .logo-frame {
+            width: 125px;
+            height: 125px;
+            margin: 0 auto 24px;
+            padding: 10px;
+            background: #FFFFFF;
+            border: 2px solid #E1D7C5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        /* TEXT */
+
+        .portal-label {
+            display: inline-block;
+            padding: 6px 13px;
+            margin-bottom: 15px;
+            background: #E5EBDD;
+            color: #294B3A;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .loading-content h1 {
+            color: #294B3A;
+            font-size: clamp(25px, 6vw, 32px);
+            line-height: 1.2;
+            margin: 0 0 12px;
+        }
+
+        .school-name {
+            color: #294B3A;
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0 0 18px;
+        }
+
+        .description {
+            color: #70685C;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .divider {
+            width: 45px;
+            height: 3px;
+            background: #B5C8B5;
+            border-radius: 10px;
+            margin: 24px auto;
+        }
+
+        /* LOADING BAR */
+
+        .loading-bar {
+            width: 100%;
+            height: 9px;
+            background: #E1D7C5;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 25px;
+        }
+
+        .loading-progress {
+            width: 0;
+            height: 100%;
+            background: #294B3A;
+            border-radius: 20px;
+            animation: loading 2.5s ease-in-out forwards;
+        }
+
+        @keyframes loading {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .loading-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            color: #294B3A;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .loading-dots {
+            display: inline-block;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .footer-text {
+            margin-top: 28px;
+            color: #928879;
+            font-size: 10px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 480px) {
+            body.splash {
+                padding: 18px;
+            }
+
+            .loading-content {
+                padding: 35px 23px;
+            }
+
+            .logo-frame {
+                width: 110px;
+                height: 110px;
+            }
+
+            .description {
+                font-size: 12px;
+            }
+        }
+
+
+/* FIX SPLASH CARD SIZE */
+
+body.splash main.loading-content {
+    width: min(430px, 100%);
+    min-height: auto;
+    height: auto;
+    margin: 0;
+    padding: 38px 28px;
+    display: block;
+    flex-direction: initial;
+    justify-content: initial;
+    text-align: center;
+}
+
+/* KEEP LABEL CENTERED */
+
+.portal-label {
+    align-self: center;
+}
+
+/* FIX LOADING STATUS */
+
+.loading-status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+}
+
+/* MOBILE ADJUSTMENT */
+
+@media (max-width: 480px) {
+    body.splash main.loading-content {
+        padding: 30px 22px;
+    }
+}
+
+    </style>
+</head>
+
+<body class="splash">
+
+    <div class="decoration one"></div>
+    <div class="decoration two"></div>
+
+    <main class="loading-content">
+
+        <div class="logo-frame">
+            <img
+                src="ANHS.png"
+                alt="Aringay National High School Logo"
+                class="loading-logo"
+            >
+        </div>
+
+        <div class="portal-label">
+            School Information Portal
+        </div>
+
+        <h1>Campus Notices Board</h1>
+
+        <p class="school-name">
+            Aringay National High School
+        </p>
+
+        <p class="description">
+            Your school updates, announcements, and important reminders
+            in one place.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+        <div class="loading-status">
+            <span class="loading-dots">
+                Preparing your experience...
+            </span>
+
+            <span>Please wait</span>
+        </div>
+
+        <p class="footer-text">
+            © Aringay National High School
+        </p>
+
+    </main>
+
+    <script src="splash.js"></script>
+
+</body>
+</html>

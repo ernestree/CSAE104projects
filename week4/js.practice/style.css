@@ -1,0 +1,447 @@
+
+:root {
+    --brand: #294B3A;
+    --brand-soft: #F0E5CC;
+    --surface: #FFFFFF;
+    --page: #F3EBDD;
+    --text: #453D30;
+    --card-text: #453D30;
+    --border: #E1D7C5;
+    --radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, Arial, sans-serif;
+    background: var(--page);
+    color: var(--text);
+}
+
+/* HEADER */
+
+.header {
+    background: var(--brand);
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.school-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.school-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+}
+
+.school-brand h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.school-brand p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #E8E2D5;
+}
+
+.account-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.account-btn {
+    display: inline-block;
+    padding: 9px 15px;
+    border: 1px solid white;
+    border-radius: var(--radius);
+    background: transparent;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.account-btn:hover {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+/* NAVIGATION */
+
+.navigation {
+    background: var(--surface);
+    padding: 14px 5%;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.navigation a {
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.navigation a:hover {
+    color: #718B62;
+}
+
+/* SEARCH BAR */
+
+.search-container {
+    max-width: 900px;
+    margin: 22px auto;
+    padding: 0 20px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+.search-container input:focus {
+    border-color: var(--brand);
+}
+
+/* MAIN CONTENT */
+
+main {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    padding-bottom: 35px;
+}
+
+section {
+    scroll-margin-top: 20px;
+}
+
+.welcome-section {
+    background: var(--brand);
+    color: white;
+    padding: 35px;
+    margin-bottom: 25px;
+    border-radius: var(--radius);
+}
+
+.welcome-section h1 {
+    margin-top: 0;
+    font-size: 30px;
+}
+
+.welcome-section p {
+    line-height: 1.6;
+}
+
+.content-section {
+    background: var(--surface);
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.content-section h2 {
+    color: var(--brand);
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* LATEST NOTICES */
+
+.notices-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.notices-grid li {
+    list-style: none;
+    background: var(--surface);
+    color: var(--card-text);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--brand);
+    border-radius: var(--radius);
+    padding: 18px;
+    line-height: 1.6;
+}
+
+/* UPCOMING DEADLINES */
+
+.deadline-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.deadline-item {
+    background: var(--brand-soft);
+    padding: 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.deadline-item h3 {
+    margin-top: 0;
+    color: var(--brand);
+}
+
+.deadline-item p {
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+/* POST A NOTICE FORM */
+
+#postForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#postForm label {
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 8px;
+}
+
+#postForm input,
+#postForm select,
+#postForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+#postForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#postForm input:focus,
+#postForm select:focus,
+#postForm textarea:focus {
+    outline: 2px solid var(--brand-soft);
+    border-color: var(--brand);
+}
+
+#postForm button {
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--brand);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#postForm button:hover {
+    background: #203B2E;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--brand);
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* TABLET */
+
+@media (min-width: 600px) {
+    .notices-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .deadline-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* DESKTOP */
+
+@media (min-width: 900px) {
+    .notices-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .header {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 599px) {
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .school-brand {
+        flex-direction: column;
+    }
+
+    .account-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .navigation {
+        gap: 15px;
+        padding: 15px 10px;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .welcome-section {
+        padding: 25px 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+
+    .content-section {
+        padding: 18px;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* NOTICE CARD CONTENT */
+
+.notices-grid li h3 {
+    color: var(--brand);
+    margin-bottom: 8px;
+}
+
+.notices-grid li p {
+    margin: 6px 0;
+    color: var(--card-text);
+    line-height: 1.6;
+}
+
+.notices-grid li p:first-of-type {
+    font-weight: 600;
+}
+
+.notices-grid li p:nth-of-type(2) {
+    font-size: 14px;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn {
+    margin-top: 12px;
+    padding: 8px 14px;
+    background: var(--brand);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.delete-btn:hover {
+    opacity: 0.85;
+}
+
+/* DEADLINE DATE */
+
+.deadline-date {
+    margin-top: 10px;
+    font-weight: 600;
+    color: var(--brand);
+}
+
+
+/* DARK MODE */
+
+body.dark-mode {
+    --brand: #C3DEC9;
+    --brand-soft: #354D3F;
+    --surface: #2D4036;
+    --page: #20352B;
+    --text: #F1F5F2;
+    --card-text: #F1F5F2;
+    --border: #496153;
+}
+
+/* DARK MODE HEADER AND FOOTER */
+
+body.dark-mode .header,
+body.dark-mode footer {
+    background: #263D30;
+    color: #F1F5F2;
+}
+
+/* DARK MODE WELCOME */
+
+body.dark-mode .welcome-section {
+    background: #365443;
+    color: #F1F5F2;
+}
+
+/* DARK MODE LINKS */
+
+body.dark-mode .navigation a {
+    color: #C3DEC9;
+}
+
+/* DARK MODE BUTTONS */
+
+body.dark-mode .account-btn:hover,
+body.dark-mode #postForm button:hover {
+    background: #496B54;
+    color: white;
+}
+
