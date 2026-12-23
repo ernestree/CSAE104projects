@@ -1,0 +1,92 @@
+HTTP TRACE ACTIVITY
+Week 4 – JavaScript Practice
+
+========================================
+STEP 1: TRACE ONE PAGE LOAD
+
+Website: https://example.com/
+
+Request Details:
+Request URL: https://example.com/
+Request Method: GET
+Status Code: 200 OK
+Content-Type: text/html; charset=utf-8
+
+Observation:
+The browser successfully loaded the example.com webpage. The server returned a 200 OK status, which means the request was successful.
+
+========================================
+STEP 2: READ A REQUEST AND RESPONSE
+
+Website: https://jsonplaceholder.typicode.com/posts/1
+
+Request Details:
+Request URL: https://jsonplaceholder.typicode.com/posts/1
+Request Method: GET
+Status Code: 200 OK
+
+Request Headers:
+
+- Accept
+- User-Agent
+
+Response Headers:
+
+- Content-Type: application/json; charset=utf-8
+- Cache-Control: max-age=43200
+- Server: cloudflare
+
+Response and Preview:
+The Response and Preview tabs displayed the JSON data of the requested post.
+
+The response contained:
+
+- userId
+- id
+- title
+- body
+
+Content-Type Comparison:
+The example.com website returned HTML content with the Content-Type text/html; charset=utf-8, while JSONPlaceholder returned JSON data with the Content-Type application/json; charset=utf-8.
+
+This shows that HTML is used for webpage content, while JSON is used for structured data.
+
+========================================
+STEP 3: MAKE A 404 ON PURPOSE
+
+Test 1: JSONPlaceholder
+
+URL: https://jsonplaceholder.typicode.com/posts/9999
+Request Method: GET
+Status Code: 404 Not Found
+Response: {}
+
+Observation:
+The requested post with ID 9999 could not be found, so the server returned a 404 Not Found response.
+
+Test 2: Example.com
+
+URL: https://example.com/nothing-here
+
+Observation:
+The browser displayed a Not Found page because the requested page does not exist.
+
+========================================
+ANSWERS TO THE THREE QUESTIONS
+
+1. What are the method, status code and Content-Type of the first request for https://example.com?
+
+Answer:
+The request method is GET, the status code is 200 OK, and the Content-Type is text/html; charset=utf-8.
+
+2. What status code do you get for https://jsonplaceholder.typicode.com/posts/9999, and what does it mean?
+
+Answer:
+The status code is 404 Not Found. It means that the requested post with ID 9999 could not be found on the server.
+
+3. Why does a browser make several requests to show one page?
+
+Answer:
+A browser makes several requests because a webpage needs different resources such as HTML, CSS, JavaScript, images, and fonts. The browser loads these resources to display the complete webpage properly.
+
+========================================
