@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "title": "Library Hours",
+    "message": "The library is open from 8 AM to 5 PM."
+  },
+  {
+    "id": 2,
+    "title": "Exam Schedule",
+    "message": "The final examination will be held next week."
+  },
+  {
+    "id": 3,
+    "title": "Enrollment Reminder",
+    "message": "Enrollment starts next Monday."
+  }
+]
